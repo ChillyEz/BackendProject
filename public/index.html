@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Game Collection</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Video Game Collection</h1>
+        <p>Personal game library management</p>
+    </header>
+
+    <main>
+        <form id="game-form">
+            <fieldset>
+                <legend>Add new game</legend>
+
+                <label for="title">Title:</label>
+                <input type="text" id="title" required>
+
+                <label for="platform">Platform:</label>
+                <input type="text" id="platform" required>
+
+                <label for="releaseYear">Release year:</label>
+                <input type="number" id="releaseYear" required>
+
+                <label for="genre">Genre:</label>
+                <input type="text" id="genre" required>
+
+                <label for="completed">Completed:</label>
+                <input type="checkbox" id="completed">
+
+                <button type="submit">Add game</button>
+            </fieldset>
+        </form>
+
+        <pre id="message" role="status"></pre>
+
+        <section>
+            <h2>Game collection</h2>
+
+            <form id="filter-form">
+                <label for="platform-filter">Filter by platform:</label>
+                <input type="text" id="platform-filter">
+                <button type="submit">Filter</button>
+                <button type="button" id="reset-filter">Reset</button>
+            </form>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Platform</th>
+                            <th>Year</th>
+                            <th>Genre</th>
+                            <th>Completed</th>
+                        </tr>
+                    </thead>
+                    <tbody id="games-table"></tbody>
+                </table>
+            </div>
+
+            <p id="record-count"></p>
+        </section>
+    </main>
+
+    <footer>
+        Web Technologies 2 — Assignment 1
+    </footer>
+
+</body>
+</html>
