@@ -103,12 +103,27 @@ export async function router(req, res) {
 
         res.writeHead(200, { "Content-Type": type});
         res.end(content);
-
-    
-    
+    }else if (pathname == "/api/games") 
+    {
+        res.writeHead(405, {"Content-Type": "application/json",
+                            "Allow": "Get, Post"
+        });
+        res.end(JSON.stringify({error: "Method Not Allowed"}));
+    }else if (/^\/api\/games\/(a-zA-Z0-9-]+)$/.test(pathname))
+    {
+        res.writeHead(405, {"Content-Type": "application/json",
+                            "Allow": "Get"
+        });
+        res.end(JSON.stringify({error: "Method Not Allowed"}));
     }else{
-        res.statusCode = 404;
-        res.setHeader("Content-Type", "text/plain")
-        res.end("Not Found");
+        if(pathname.startsWith("/api/")) {
+            res.writeHead(405, {"Content-Type": "application/json",});
+            res.end(JSON.stringify({error: "Not Found"}));
+        }else {
+            const content = await readFile(path.join(publicPath, "404.html"))
+            res.writeHead(404, {"Content-Type": "text/html",});
+            res.end(content);
+
+        }
     }
 }
