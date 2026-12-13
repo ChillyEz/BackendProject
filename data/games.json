@@ -1,7 +1,114 @@
 [
   {
+    "id": "1",
+    "title": "God of War III",
+    "platform": "PlayStation 3/4/5",
+    "releaseYear": 2010,
+    "genre": "Action-adventure, hack-and-slash",
+    "completed": false
+  },
+  {
+    "id": "2",
+    "title": "God of War",
+    "platform": "PlayStation 4/5, PC",
+    "releaseYear": 2022,
+    "genre": "Action-adventure, hack-and-slash, Action RPG",
+    "completed": false
+  },
+  {
+    "id": "3",
+    "title": "S.T.A.L.K.E.R.: Shadow of Chernobyl",
+    "platform": "PC, PlayStation 4/5, Xbox One/Series X|S, Nintendo Switch",
+    "releaseYear": 2007,
+    "genre": "First-person shooter, Survival horror",
+    "completed": false
+  },
+  {
+    "id": "4",
+    "title": "S.T.A.L.K.E.R.: Clear Sky",
+    "platform": "PC, PlayStation 4/5, Xbox One/Series X|S, Nintendo Switch",
+    "releaseYear": 2008,
+    "genre": "First-person shooter, Survival horror",
+    "completed": false
+  },
+  {
+    "id": "5",
+    "title": "S.T.A.L.K.E.R.: Call of Pripyat",
+    "platform": "PC, PlayStation 4/5, Xbox One/Series X|S, Nintendo Switch",
+    "releaseYear": 2009,
+    "genre": "First-person shooter, Survival horror",
+    "completed": false
+  },
+  {
+    "id": "6",
+    "title": "S.T.A.L.K.E.R. 2: Heart of Chornobyl",
+    "platform": "PC, Xbox Series X|S",
+    "releaseYear": 2024,
+    "genre": "First-person shooter, Survival horror",
+    "completed": false
+  },
+  {
+    "id": "7",
+    "title": "Minecraft",
+    "platform": "PC, PlayStation, Xbox, Nintendo Switch, Mobile",
+    "releaseYear": 2011,
+    "genre": "Sandbox, Survival",
+    "completed": false
+  },
+  {
+    "id": "8",
+    "title": "Stalzone",
+    "platform": "PC",
+    "releaseYear": 2022,
+    "genre": "First-person shooter, Survival, MMO",
+    "completed": false
+  },
+  {
+    "id": "9",
+    "title": "Dota 2",
+    "platform": "PC",
+    "releaseYear": 2013,
+    "genre": "MOBA",
+    "completed": false
+  },
+  {
+    "id": "10",
+    "title": "Terraria",
+    "platform": "PC, PlayStation, Xbox, Nintendo Switch, Mobile",
+    "releaseYear": 2011,
+    "genre": "Action-adventure, Sandbox",
+    "completed": false
+  },
+  {
+    "id": "11",
+    "title": "Don't Starve",
+    "platform": "PC, PlayStation, Xbox, Nintendo Switch, Mobile",
+    "releaseYear": 2013,
+    "genre": "Survival, Action-adventure",
+    "completed": false
+  },
+  {
     "title": "Portal 2",
     "platform": "PC",
     "releaseYear": 2011,
-
+    "genre": "Puzzle",
+    "completed": false,
+    "id": "5ef76542-08ea-4b97-a467-18842c88740b"
+  },
+  {
+    "title": "Half life 3",
+    "platform": "PC",
+    "releaseYear": 2026,
+    "genre": "Puzzle",
+    "completed": false,
+    "id": "b734ec2f-b6a3-4671-848a-9bc3a6669789"
+  },
+  {
+    "id": "7f80b019-3a73-43ad-89f8-4e391fc2b74f",
+    "title": "Portal 2",
+    "platform": "PC",
+    "releaseYear": 2011,
+    "genre": "Puzzle",
+    "completed": true
+  }
 ]

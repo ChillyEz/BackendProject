@@ -1,6 +1,7 @@
 import {readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { platform, release } from "node:os";
 
 const filePath = path.join(import.meta.dirname,"..", "data", "games.json");
 
@@ -8,7 +9,9 @@ export async function getAll() {
     try{
         const file = await readFile(filePath, "utf8");
         const games = JSON.parse(file);
-    
+        if(!Array.isArray(games)) {
+            throw new Error("Data file must contain an array")
+        }
         return games;
     }catch (error){
         if (error.code === "ENOENT"){
@@ -39,10 +42,18 @@ export async function saveAll(data) {
 
 export async function create(game) {
     const games = await getAll();
-    game.id = randomUUID();
-    games.push(game);
+
+    const newGame = {
+        id: randomUUID(),
+        title: game.title.trim(),
+        platform: game.platform.trim(),
+        releaseYear: game.releaseYear,
+        genre: game.genre.trim(),
+        completed: game.completed
+    };
+    games.push(newGame);
     await saveAll(games);
-    return game;
+    return newGame;
 }
 // const test = await create({"title": "wow"}); 
 // console.log(test);

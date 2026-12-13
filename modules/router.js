@@ -6,124 +6,103 @@ import path from "node:path";
 const publicPath = path.join(import.meta.dirname, "..", "public");
 
 const staticFiles = {
-    "/": {
-        file: "index.html",
-        type: "text/html"
-    },
-    "/style.css": {
-        file: "style.css",
-        type: "text/css"
-    },
-    "/app.js": {
-        file: "app.js",
-        type: "text/javascript"
-    }
+    "/": { file: "index.html", type: "text/html" },
+    "/style.css": { file: "style.css", type: "text/css" },
+    "/app.js": { file: "app.js", type: "text/javascript" }
 };
+
 export async function router(req, res) {
     const url = new URL(req.url, "http://localhost");
     const pathname = url.pathname;
-    if(req.method === "GET" && pathname === "/api/games")
-    {
-        const games = await getAll();
-        const params = url.searchParams;
-        const query = params.get("platform");
 
-        
-        res.setHeader("Content-Type", "application/json");
-        res.statusCode = 200;
-        if(query){
-            const filteredGames = games.filter( (game) =>{
-                return game.platform.toLowerCase().includes(query.toLowerCase());
-            })
+    if (req.method === "GET" && pathname === "/api/games") {
+        const games = await getAll();
+        const query = url.searchParams.get("platform");
+
+        res.writeHead(200, { "Content-Type": "application/json" });
+
+        if (query) {
+            const filteredGames = games.filter(game =>
+                game.platform.toLowerCase().includes(query.toLowerCase())
+            );
             res.end(JSON.stringify(filteredGames));
-        }else{
+        } else {
             res.end(JSON.stringify(games));
         }
-    }else if (req.method === "GET" && /^\/api\/games\/([a-zA-Z0-9-]+)$/.test(pathname))
-    {
-        
-        const requestId = pathname.slice("/api/games/".length); // сделать лютый regexp чек
+
+    } else if (req.method === "GET" && /^\/api\/games\/([a-zA-Z0-9-]+)$/.test(pathname)) {
+        const requestId = pathname.slice("/api/games/".length);
         const game = await getById(requestId);
-        // console.log(requestId);
-        // console.log(game);
-        if (game){
-            res.setHeader("Content-Type", "application/json");
-            res.statusCode = 200;
+
+        if (game) {
+            res.writeHead(200, { "Content-Type": "application/json" });
             res.end(JSON.stringify(game));
-        }else{
-            res.statusCode = 404;
-            res.setHeader("Content-Type", "application/json");
-            res.end(JSON.stringify({error: "Game not found"}));
+        } else {
+            res.writeHead(404, { "Content-Type": "application/json" });
+            res.end(JSON.stringify({ error: "Game not found" }));
         }
-    }else if (req.method === "POST" && pathname === "/api/games")
-    {
+
+    } else if (req.method === "POST" && pathname === "/api/games") {
         req.setEncoding("utf8");
         let body = "";
-        req.on("data", (chunk) => {
-            body += chunk;});
 
-        req.on("end", async () => {
-            let Postgame;
-            try{
-                Postgame = JSON.parse(body);
-            }catch (error){
-                res.writeHead(400, {"Content-Type": "application/json"});
-                res.end(JSON.stringify({error: "Invalid JSON"}));
-                return;
-            }
+        for await (const chunk of req) {
+            body += chunk;
+        }
 
-            const errors = validateGame(Postgame);
-            if (errors){
-                res.writeHead(400, {"Content-Type": "application/json"});
-                res.end(JSON.stringify({error: "Validation failed", details: errors}));
-                return;
-            }
-            
-            try {
-                const newGame = await create(Postgame);
+        let Postgame;
 
-                res.writeHead(201, {"Content-Type": "application/json"});
-                res.end(JSON.stringify(newGame));
+        try {
+            Postgame = JSON.parse(body);
+        } catch (error) {
+            res.writeHead(400, { "Content-Type": "application/json" });
+            res.end(JSON.stringify({ error: "Invalid JSON" }));
+            return;
+        }
 
+        const errors = validateGame(Postgame);
 
-            } catch (error) {
-                console.error(error);
+        if (errors) {
+            res.writeHead(400, { "Content-Type": "application/json" });
+            res.end(JSON.stringify({
+                error: "Validation failed",
+                details: errors
+            }));
+            return;
+        }
 
-                res.writeHead(500, {
-                    "Content-Type": "application/json"
-                });
-                res.end(JSON.stringify({
-                    error: "Internal Server Error"
-                }));
-            }
-        });
-    }else if (req.method === "GET" && Object.hasOwn(staticFiles, pathname)) 
-        {const {file, type } = staticFiles[pathname];
+        const newGame = await create(Postgame);
+        res.writeHead(201, { "Content-Type": "application/json" });
+        res.end(JSON.stringify(newGame));
+
+    } else if (req.method === "GET" && Object.hasOwn(staticFiles, pathname)) {
+        const { file, type } = staticFiles[pathname];
         const content = await readFile(path.join(publicPath, file));
 
-        res.writeHead(200, { "Content-Type": type});
+        res.writeHead(200, { "Content-Type": type });
         res.end(content);
-    }else if (pathname == "/api/games") 
-    {
-        res.writeHead(405, {"Content-Type": "application/json",
-                            "Allow": "Get, Post"
-        });
-        res.end(JSON.stringify({error: "Method Not Allowed"}));
-    }else if (/^\/api\/games\/(a-zA-Z0-9-]+)$/.test(pathname))
-    {
-        res.writeHead(405, {"Content-Type": "application/json",
-                            "Allow": "Get"
-        });
-        res.end(JSON.stringify({error: "Method Not Allowed"}));
-    }else{
-        if(pathname.startsWith("/api/")) {
-            res.writeHead(405, {"Content-Type": "application/json",});
-            res.end(JSON.stringify({error: "Not Found"}));
-        }else {
-            const content = await readFile(path.join(publicPath, "404.html"))
-            res.writeHead(404, {"Content-Type": "text/html",});
-            res.end(content);
 
-        }
+    } else if (pathname === "/api/games") {
+        res.writeHead(405, {
+            "Content-Type": "application/json",
+            "Allow": "GET, POST"
+        });
+        res.end(JSON.stringify({ error: "Method Not Allowed" }));
+
+    } else if (/^\/api\/games\/([a-zA-Z0-9-]+)$/.test(pathname)) {
+        res.writeHead(405, {
+            "Content-Type": "application/json",
+            "Allow": "GET"
+        });
+        res.end(JSON.stringify({ error: "Method Not Allowed" }));
+
+    } else if (pathname.startsWith("/api/")) {
+        res.writeHead(404, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: "Not Found" }));
+
+    } else {
+        const content = await readFile(path.join(publicPath, "404.html"));
+        res.writeHead(404, { "Content-Type": "text/html" });
+        res.end(content);
     }
 }
